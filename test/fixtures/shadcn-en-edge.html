@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>English App + Edge Cases</title>
+  <style>
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .pseudo-bad::before { content: "点击此处查看说明"; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>Invoice Settings</h2>
+    <label>Notes (optional)</label>
+    <input placeholder="Format (e.g. 2026-Q4)" />
+    <button>Save changes</button>
+    <button>Export as Excel</button>
+    <span class="sr-only">本页展示隐藏无障碍文本不应被误检</span>
+    <div class="pseudo-bad">状态</div>
+    <input placeholder="点击右侧按钮选择负责人" />
+  </main>
+</body>
+</html>

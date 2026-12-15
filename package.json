@@ -1,0 +1,30 @@
+{
+  "name": "fluffsweep",
+  "version": "1.0.0",
+  "description": "FluffSweep (界面废话清理大师) — Rendered UI fluff & AI slop gate with role-aware semantic rules",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/roysunzy88866/fluffsweep.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "fluffsweep": "./bin/fluffsweep.mjs"
+  },
+  "scripts": {
+    "test": "node test/rules.test.mjs && node test/browser.test.mjs",
+    "test:rules": "node test/rules.test.mjs",
+    "test:browser": "node test/browser.test.mjs"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}

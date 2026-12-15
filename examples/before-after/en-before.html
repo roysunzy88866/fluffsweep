@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sprint v2.4 (Before FluffSweep)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; background: #f6f7f9; color: #18181b; font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .app { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 22px 24px; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    h1 { margin: 0 0 4px; font-size: 18px; }
+    .sub { color: #71717a; font-size: 12px; display: block; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge.blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .tabs { display: flex; gap: 18px; border-bottom: 1px solid #e4e4e7; margin-bottom: 12px; }
+    .tab { border: 0; background: none; padding: 8px 2px; cursor: pointer; color: #71717a; font: inherit; border-bottom: 2px solid transparent; }
+    .tab[aria-selected="true"] { color: #2563eb; border-color: #2563eb; font-weight: 600; }
+    .rule-bar { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 8px; padding: 8px 12px; font-size: 12px; margin-bottom: 10px; }
+    .hint { color: #71717a; font-size: 12px; margin: 0 0 10px; }
+    .toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .btn { padding: 6px 12px; border-radius: 7px; border: 1px solid #d4d4d8; background: #fff; font-size: 12px; cursor: pointer; }
+    .btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid #f1f5f9; }
+    th { font-size: 12px; color: #71717a; background: #fafafa; font-weight: 500; }
+    .muted-note { display: block; font-size: 11px; color: #a1a1aa; margin-top: 2px; }
+    .warn-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .ok-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #ecfdf5; color: #047857; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card-box { margin-top: 10px; padding: 12px; border-radius: 8px; background: #fafafa; border: 1px solid #e4e4e7; font-size: 12px; color: #52525b; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top">
+      <div>
+        <h1>Sprint Schedule v2.4</h1>
+        <span class="sub">This page showcases your sprint plan (built-in 2026 calendar, auto-skips public holidays)</span>
+      </div>
+      <div class="badges">
+        <span class="badge">Demo</span>
+        <span class="badge blue">Alert only, never block</span>
+        <span class="badge blue">Zero-friction</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-list" onclick="switchTab('p-list', this)">Tasks</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-hints" onclick="switchTab('p-hints', this)">Suggestions</button>
+    </div>
+
+    <section id="p-list" role="tabpanel" class="panel active">
+      <div class="rule-bar">No false alarms · Alerts only when elapsed >= 80% and progress <= 20% · Click any row to view details</div>
+      <div class="toolbar">
+        <button class="btn primary">Try one-click demo of all smart scheduling features</button>
+        <button class="btn">Reset demo</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Owner (click to switch)</th>
+            <th>Dates (auto-skips weekends and holidays)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Auth redesign</strong>
+              <span class="muted-note">Click left calendar to switch start date</span>
+            </td>
+            <td><button class="btn" title="Click to switch owner">Alex Lin</button></td>
+            <td>Dec 30 – Jan 5<span class="muted-note">(3 non-working holiday days automatically skipped)</span></td>
+            <td><span class="warn-pill">Lagging · 89%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Checkout webhook</strong></td>
+            <td><button class="btn" title="Click to switch owner">Maya Chen</button></td>
+            <td>Jan 6 – Jan 8</td>
+            <td><span class="ok-pill">In progress · 60%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Analytics cards</strong></td>
+            <td><button class="btn" title="Click to switch owner">Liam Zhou</button></td>
+            <td>Jan 9 – Jan 12</td>
+            <td><span class="ok-pill">Done</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card-box">
+        Quick actions (no delay form required):
+        <button class="btn">Set 50%</button>
+        <button class="btn">Shift +3d</button>
+      </div>
+    </section>
+
+    <section id="p-hints" role="tabpanel" class="panel">
+      <div class="rule-bar">High-confidence suggestions only · Never auto-modifies your table</div>
+      <p class="hint">Low-noise matching from daily logs (sample data for prototype review)</p>
+      <div class="card-box">Auth redesign: PR merged yesterday, update to 80%? <button class="btn primary">Apply</button></div>
+    </section>
+  </main>
+  <script>
+    function switchTab(id, el) {
+      document.querySelectorAll('[role=tab]').forEach((t) => t.setAttribute('aria-selected', String(t === el)))
+      document.querySelectorAll('[role=tabpanel]').forEach((p) => p.classList.toggle('active', p.id === id))
+    }
+  </script>
+</body>
+</html>

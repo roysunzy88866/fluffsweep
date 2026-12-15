@@ -1,0 +1,25 @@
+name: FluffSweep CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run rules & browser regression tests
+        run: npm test
+      - name: Verify Before/After showcase pages
+        run: |
+          node bin/fluffsweep.mjs check examples/before-after/en-after.html --lang en
+          node bin/fluffsweep.mjs check examples/before-after/zh-after.html --lang zh

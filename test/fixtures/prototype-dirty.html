@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>脏原型反例</title>
+  <style>.panel{display:none}.panel.active{display:block}</style>
+</head>
+<body>
+  <header>
+    <button role="tab" aria-selected="true" aria-controls="t1" onclick="go('t1',this)">总览</button>
+    <button role="tab" aria-selected="false" aria-controls="t2" onclick="go('t2',this)">排期</button>
+  </header>
+  <main>
+    <section id="t1" role="tabpanel" class="panel active">
+      <h2>本页展示全部任务列表</h2>
+      <span class="badge">演示</span>
+      <!-- fluffsweep-ignore FS-B: 试图在原型档偷偷豁免 -->
+      <p class="hint">点击左侧菜单切换视图，绝不自动改表</p>
+      <p>交付周期（已自动跳过周末和法定节假日）</p>
+    </section>
+    <section id="t2" role="tabpanel" class="panel">
+      <p>负责人（点击切换）</p>
+      <button><span>点击此处</span><span>查看详情</span></button>
+    </section>
+  </main>
+  <script>
+    function go(id, btn){
+      document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected', String(b===btn)))
+      document.querySelectorAll('[role=tabpanel]').forEach(p=>p.classList.toggle('active', p.id===id))
+    }
+  </script>
+</body>
+</html>

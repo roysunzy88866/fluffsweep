@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sprint v2.4 (After FluffSweep)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; background: #f6f7f9; color: #18181b; font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+    .app { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 22px 24px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    h1 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+    .meta { color: #71717a; font-size: 12px; }
+    .tabs { display: flex; gap: 20px; border-bottom: 1px solid #e4e4e7; margin-bottom: 14px; }
+    .tab { border: 0; background: none; padding: 8px 2px; cursor: pointer; color: #71717a; font: inherit; border-bottom: 2px solid transparent; }
+    .tab[aria-selected="true"] { color: #2563eb; border-color: #2563eb; font-weight: 600; }
+    .btn { padding: 5px 11px; border-radius: 7px; border: 1px solid #e4e4e7; background: #fff; font-size: 12px; cursor: pointer; color: #27272a; transition: background .15s; }
+    .btn:hover { background: #f4f4f5; }
+    .btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn.primary:hover { background: #1d4ed8; }
+    .owner-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 6px; border: 1px solid transparent; background: transparent; cursor: pointer; font: inherit; color: #18181b; }
+    .owner-btn:hover { background: #f4f4f5; border-color: #e4e4e7; }
+    .caret { color: #a1a1aa; font-size: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f5f9; }
+    th { font-size: 12px; color: #71717a; background: #fafafa; font-weight: 500; }
+    tbody tr:hover { background: #fafafa; }
+    .bar-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .bar { width: 64px; height: 6px; border-radius: 99px; background: #f1f5f9; overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 99px; }
+    .bar i.warn { background: #ef4444; width: 89%; }
+    .bar i.ok { background: #2563eb; width: 60%; }
+    .bar i.done { background: #10b981; width: 100%; }
+    .pill-warn { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #fef2f2; color: #dc2626; }
+    .pill-ok { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #ecfdf5; color: #047857; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .actions { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+    .hint-card { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid #e4e4e7; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top">
+      <div>
+        <h1>Sprint Schedule v2.4</h1>
+        <span class="meta">W53 – W02 · 3 tasks</span>
+      </div>
+      <button class="btn primary">New task</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-list" onclick="switchTab('p-list', this)">Tasks (3)</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-hints" onclick="switchTab('p-hints', this)">Suggestions (1)</button>
+    </div>
+
+    <section id="p-list" role="tabpanel" class="panel active">
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Owner</th>
+            <th>Dates</th>
+            <th>Progress</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Auth redesign</strong></td>
+            <td><button class="owner-btn">Alex Lin <span class="caret">▾</span></button></td>
+            <td>Dec 30 – Jan 5 · 3d</td>
+            <td>
+              <span class="bar-wrap">
+                <span class="bar"><i class="warn"></i></span>
+                <span class="pill-warn">Lagging 20%</span>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Checkout webhook</strong></td>
+            <td><button class="owner-btn">Maya Chen <span class="caret">▾</span></button></td>
+            <td>Jan 6 – Jan 8 · 3d</td>
+            <td>
+              <span class="bar-wrap">
+                <span class="bar"><i class="ok"></i></span>
+                <span>60%</span>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Analytics cards</strong></td>
+            <td><button class="owner-btn">Liam Zhou <span class="caret">▾</span></button></td>
+            <td>Jan 9 – Jan 12 · 2d</td>
+            <td>
+              <span class="bar-wrap">
+                <span class="bar"><i class="done"></i></span>
+                <span class="pill-ok">Done</span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="actions">
+        <button class="btn">Set 50%</button>
+        <button class="btn">Shift +3d</button>
+      </div>
+    </section>
+
+    <section id="p-hints" role="tabpanel" class="panel">
+      <div class="hint-card">
+        <span><strong>Auth redesign</strong> · Suggested progress (→ 80%)</span>
+        <div style="display:flex;gap:8px">
+          <button class="btn">Dismiss</button>
+          <button class="btn primary">Apply</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    function switchTab(id, el) {
+      document.querySelectorAll('[role=tab]').forEach((t) => t.setAttribute('aria-selected', String(t === el)))
+      document.querySelectorAll('[role=tabpanel]').forEach((p) => p.classList.toggle('active', p.id === id))
+    }
+  </script>
+</body>
+</html>
